@@ -10,6 +10,23 @@
 
 **Owned engine cutover:** the [graduation contract](docs/ENGINE_GRADUATION.md) defines the full implementation, conformance and native release gates. Roadmap percentages count accepted atomic tasks; they are **not** Lua compatibility percentages.
 
+## Nix development
+
+The flake provides Rust, Cargo, rustfmt and Clippy on Linux. It pins nixpkgs
+in `flake.lock` and uses `Cargo.lock` for the package build.
+
+```sh
+nix develop
+cargo run --locked -- -e 'print(6 * 7)'
+nix build
+nix flake check
+./result/bin/fer -e 'print(6 * 7)'
+```
+
+Use `nix develop --command cargo test --locked --all-targets` to run the
+Rust test suite in the development shell. The package is available as
+`nix run . -- -e 'print(6 * 7)'`.
+
 ## Try it
 
 ```sh
