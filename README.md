@@ -24,7 +24,9 @@ nix flake check
 ```
 
 Use `nix develop --command cargo test --locked --all-targets` to run the
-Rust test suite in the development shell. The package is available as
+Rust test suite in the development shell. The Nix check builds the package with
+integration tests disabled inside the build sandbox. The existing Rust CI runs
+the full suite, including the installer’s loopback HTTP tests. The package is available as
 `nix run . -- -e 'print(6 * 7)'`.
 
 ## Try it
