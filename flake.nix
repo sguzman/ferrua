@@ -37,6 +37,9 @@
             version = (builtins.fromTOML (builtins.readFile ./Cargo.toml)).package.version;
             src = ./.;
             cargoLock.lockFile = ./Cargo.lock;
+            # Installer integration tests bind a local HTTP listener, which
+            # is unavailable in the Nix build sandbox. CI runs the full suite.
+            doCheck = false;
             meta.mainProgram = "fer";
           };
         });
